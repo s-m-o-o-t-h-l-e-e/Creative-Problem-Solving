@@ -1,0 +1,24 @@
+{
+  "original_area_rows": 1528872,
+  "dong_quarter_rows": 595184,
+  "missing_next_quarter": 31592,
+  "inactive_dong_industry_rows": 1967,
+  "splits": {
+    "train_2021_2023.csv": {
+      "rows": 326105,
+      "positive_fraction": 0.11774428481624016
+    },
+    "validation_2024.csv": {
+      "rows": 118815,
+      "positive_fraction": 0.15049446618692927
+    },
+    "test_2025.csv": {
+      "rows": 118603,
+      "positive_fraction": 0.14293904875930627
+    },
+    "forecast_2026q1.csv": {
+      "rows": 29685,
+      "positive_fraction": null
+    }
+  }
+}

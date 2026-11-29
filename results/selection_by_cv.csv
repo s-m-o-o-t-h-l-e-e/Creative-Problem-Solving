@@ -1,0 +1,6 @@
+model,cv_mean_ap
+lightgbm,0.3775853081548734
+histgradientboosting,0.3769182213573074
+randomforest,0.372812824889213
+logistic_regression,0.3682211407712716
+ridge,0.36725113818493726
