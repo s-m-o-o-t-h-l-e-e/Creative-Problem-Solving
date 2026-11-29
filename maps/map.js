@@ -1,6 +1,6 @@
 "use strict";
 
-#const MAP_CLIENT_ID = "Naver_MAP_CLIENT_ID";
+// const MAP_CLIENT_ID = "Naver_MAP_CLIENT_ID";
 const errorMessage = document.getElementById("map-error");
 const statusMessage = document.getElementById("map-status");
 const locateButton = document.getElementById("locate-button");
