@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>서울 창업 후보지 비교 지도</title>
+  <link rel="stylesheet" href="map.css?v=12">
+  <script src="map.js?v=13" defer></script>
+</head>
+<body>
+  <main id="map" aria-label="서울 지도"></main>
+  <section id="search-panel" class="risk-panel" aria-label="서울 창업 후보지 비교">
+    <h1>서울에서 창업할 동네 찾기</h1>
+    <p class="panel-intro">업종과 지역을 고르면, 1년 뒤 점포 수가 줄어들 위험을 동네별로 비교할 수 있어요.</p>
+    <p class="data-period">2025년 말 자료로 2026년 말 예측</p>
+    <label for="model-select">1. 예측 방식</label>
+    <select id="model-select" disabled><option value="">모델 자료 준비 중</option></select>
+    <p class="field-help">모델마다 계산 방식이 달라요. 바꿔서 결과를 비교해 보세요.</p>
+    <label for="industry-select">2. 업종</label>
+    <select id="industry-select" disabled><option value="">예측 자료 준비 중</option></select>
+    <label for="district-select">3. 자치구 <span class="optional">선택 사항</span></label>
+    <select id="district-select" disabled><option value="">서울 전체</option></select>
+    <p id="risk-summary" class="risk-summary" aria-live="polite">모델과 업종을 선택하면 결과가 표시됩니다.</p>
+    <div class="reading-guide" aria-label="지도 읽는 방법">
+      <p class="guide-title">색과 점수, 이렇게 보세요</p>
+      <p><strong>점수가 낮을수록</strong> 1년 뒤 점포 수가 줄어들 위험이 낮게 예측됩니다.</p>
+      <p class="guide-small"><strong>색은 점수만으로 정하지 않아요.</strong> 같은 업종의 다른 동네와 비교하고 임대료·점포 수·매출 자료도 살펴봅니다.</p>
+      <p class="guide-small">지도에서 동네를 누르면 그 색으로 표시한 이유를 볼 수 있어요.</p>
+    </div>
+    <div class="suitability-legend" aria-label="창업 검토 등급">
+      <span class="grade-high">● 우선 검토</span><span class="grade-medium">● 추가 확인</span>
+      <span class="grade-low">● 신중 검토</span><span class="grade-missing">● 자료 부족</span>
+    </div>
+    <section id="candidate-section" class="candidate-section" aria-label="동네 비교 목록" hidden>
+      <h2>동네 비교 목록</h2>
+      <ol id="candidate-list" class="candidate-list"></ol>
+    </section>
+    <details class="method-note">
+      <summary>색을 정하는 기준과 자료 한계</summary>
+      <p>초록색은 같은 업종 중 위험 점수가 낮고 임대료·점포 수 조건도 맞는 곳입니다. 빨간색은 위험 점수가 같은 업종에서 높은 편이거나, 구 임대료가 높거나, 관측된 매출이 낮은 곳입니다. 그 외는 주황색이며, 임대료가 없으면 회색입니다.</p>
+      <p>매출 자료가 부족한 곳도 색이 표시될 수 있습니다. 색은 점포 수 감소 위험을 검토하는 기준이며, 새 가게의 성공 여부를 예측하지 않습니다.</p>
+    </details>
+    <p class="risk-note">점수는 개별 가게의 폐업 확률이 아닙니다. 지점 주소나 실시간 정보도 아니며, 최종 모델은 아직 선정하지 않았습니다.</p>
+  </section>
+  <button id="panel-toggle" class="panel-toggle" type="button" aria-controls="search-panel" aria-expanded="true" aria-label="검색 패널 닫기" title="검색 패널 닫기">
+    <span class="panel-toggle-arrow" aria-hidden="true">‹</span><span class="panel-toggle-text" aria-hidden="true">접기</span>
+  </button>
+  <div class="map-controls" role="group" aria-label="지도 조작">
+    <button id="locate-button" class="locate-button" type="button" aria-label="현재 위치로 이동" title="현재 위치로 이동" disabled>
+      <svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
+        <circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="2.7"/>
+        <circle cx="24" cy="24" r="3.5" fill="currentColor"/>
+        <path d="M24 4v10M24 34v10M4 24h10M34 24h10" fill="none" stroke="currentColor" stroke-width="2.7"/>
+      </svg>
+    </button>
+    <div class="zoom-buttons">
+      <button id="zoom-in-button" type="button" aria-label="확대" title="확대" disabled>+</button>
+      <button id="zoom-out-button" type="button" aria-label="축소" title="축소" disabled>−</button>
+    </div>
+  </div>
+  <p id="map-error" role="alert" hidden></p>
+  <p id="map-status" role="status" aria-live="polite" hidden></p>
+</body>
+</html>
