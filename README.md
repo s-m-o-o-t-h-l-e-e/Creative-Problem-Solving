@@ -4,7 +4,8 @@
 
 분석 단위는 **기준 분기 × 행정동 × 서비스 업종**이다. 지도에 표시되는 점수는 개별 가게의 폐업 확률이나 창업 성공률을 뜻하지 않는다. 제목의 ‘상권 과밀’ 역시 별도의 실측 정답이 있는 개념이 아니므로, 본 프로젝트에서는 **점포 순감소 위험**을 창업 후보지 검토에 활용하는 지표로 한정한다.
 
-자료는 구글 드라이브()에 data 업로드
+data는 구글 드라이브(https://drive.google.com/drive/folders/1wc-T13a2sq3OddAaHPkRqOhApqkGDiFR?usp=share_link)에 data 업로드
+model은 구글 드라이브(https://drive.google.com/drive/folders/15dZIrVpqNQR54VAvZLAhWsZkLSsavX3A?usp=share_link)에 model 업로드
 
 ## 사용한 자료
 
