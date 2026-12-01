@@ -113,8 +113,6 @@ python3 model_training/compare_models.py --audit-errors
 | `data/raw/직장인구-상권/` | [서울시 상권분석서비스 직장인구·상권](https://data.seoul.go.kr/dataList/OA-15569/S/1/datasetView.do) |
 | `data/raw/서울시_상권분석서비스_영역-상권.zip` | [서울시 상권분석서비스 영역·상권](https://data.seoul.go.kr/dataList/OA-15560/S/1/datasetView.do) |
 
-자치구 보조 CSV는 프로젝트에 포함되어 있으며 [자료의 입수 경로](data/raw/자치구_보조자료/README.md)를 별도로 기록했다. 원본 자료와 모델 파일이 없다면 관련 그래프의 재생성과 모델 재학습은 수행할 수 없지만, 저장된 그림과 지도 예측 결과는 확인할 수 있다.
-
 ## 연구의 한계
 
 2023년 상권 영역 자료로 다른 연도의 상권을 행정동에 연결했기 때문에 2024년 이후 실제 경계와 완전히 일치하는지는 확인되지 않았다. 지도 점은 건물의 주소가 아니라 행정동을 나타내는 대표 위치다. 유동인구와 임대료도 개별 행정동이나 점포의 값이 아닌 **자치구 단위 자료**다.
